@@ -32,27 +32,27 @@
     },
     "Gradient Boosting": {
       "test": {
-        "MAE": 5.32,
-        "RMSE": 7.05,
-        "R2": 0.676
+        "MAE": 5.33,
+        "RMSE": 7.08,
+        "R2": 0.673
       },
       "cv_r2_media": 0.869,
       "cv_r2_std": 0.004
     }
   },
   "importancia_variables_MAE": {
-    "velocidad_viento": 3.245,
-    "mes": 2.678,
-    "estacion": 1.773,
-    "humedad_relativa": 0.821,
-    "dia_semana": 0.694,
-    "temperatura": 0.567,
-    "tipo_estacion": 0.397,
-    "precipitacion": 0.028
+    "velocidad_viento": 3.235,
+    "mes": 2.746,
+    "estacion": 1.756,
+    "humedad_relativa": 0.826,
+    "dia_semana": 0.665,
+    "temperatura": 0.648,
+    "tipo_estacion": 0.42,
+    "precipitacion": 0.019
   },
   "MAE_por_tipo_estacion_test": {
-    "Suburbana": 3.85,
-    "Urbana fondo": 5.26,
+    "Suburbana": 3.87,
+    "Urbana fondo": 5.29,
     "Urbana tráfico": 5.89
   },
   "media_no2_test": 21.28,
