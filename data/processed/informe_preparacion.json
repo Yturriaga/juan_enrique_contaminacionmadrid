@@ -1,0 +1,17 @@
+{
+  "filas_dia_no2_origen": 15380,
+  "filas_tras_filtro_18h_y_catalogo": 15239,
+  "filas_dataset_final": 15239,
+  "descartadas_menos_de_18h": 141,
+  "descartadas_sin_meteo": 0,
+  "estaciones": 23,
+  "fecha_min": "2025-01-01",
+  "fecha_max": "2026-10-31",
+  "nulos": 0,
+  "pct_filas_con_dato_de_estacion_propia": {
+    "velocidad_viento": 17.3,
+    "temperatura": 56.3,
+    "humedad_relativa": 47.4,
+    "precipitacion": 21.7
+  }
+}

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NO₂ Madrid</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mut:#667085;--line:#e3e7ec;--acc:#e8870a;--acc2:#1f3a5f;
+--bajo:#2e8b57;--mod:#d9890b;--alto:#c8372d;--field:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1a2029;--ink:#e8ecf1;--mut:#97a3b3;--line:#2b3441;
+--acc:#ffa31f;--acc2:#8db4e8;--bajo:#4cc38a;--mod:#f0b33b;--alto:#ff6b5f;--field:#12161c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:28px 16px 8px;max-width:1080px;margin:auto}
+h1{margin:0;font-size:26px}h1 span{color:var(--acc)}
+header p{margin:4px 0 0;color:var(--mut)}
+header a{color:var(--acc2)}
+main{max-width:1080px;margin:auto;padding:12px 16px 48px;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+section{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+section.full{grid-column:1/-1}
+h2{margin:0 0 12px;font-size:17px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+input,select,button{font:inherit;color:var(--ink)}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+.grid{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.grid>*,.cols>*{min-width:0}
+.grid .w{grid-column:1/-1}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button{padding:9px 14px;border:0;border-radius:8px;background:var(--acc);color:#1b1200;font-weight:600;cursor:pointer}
+button.sec{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:500}
+button.mini{padding:4px 9px;font-size:13px}
+button:disabled{opacity:.5;cursor:wait}
+.res{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:10px;display:none}
+.big{font-size:38px;font-weight:700;line-height:1}
+.big small{font-size:15px;font-weight:400;color:var(--mut)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;color:#fff;margin-left:8px;vertical-align:middle}
+.bajo{background:var(--bajo)}.moderado{background:var(--mod)}.alto{background:var(--alto)}
+.mut{color:var(--mut);font-size:13px}
+.err{color:var(--alto)}
+.bar{display:grid;grid-template-columns:130px 1fr 52px;gap:8px;align-items:center;margin:5px 0;font-size:13.5px}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--acc)}
+.bar span:last-child{text-align:right;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:500}
+.scroll{overflow-x:auto}
+.cols{display:flex;gap:8px;margin-bottom:10px}.cols>*{flex:1}
+@media (max-width:760px){main{grid-template-columns:minmax(0,1fr)}.cols{flex-wrap:wrap}.cols>*{flex:1 1 110px}.bar{grid-template-columns:100px 1fr 46px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>NO₂ <span>Madrid</span></h1>
+  <p>Predicción del dióxido de nitrógeno medio diario en las estaciones del Ayuntamiento.
+     Documentación técnica de la API en <a href="/docs">/docs</a>.</p>
+</header>
+<main>
+
+<section>
+  <h2>1 · Predecir el NO₂ de un día</h2>
+  <div class="grid">
+    <div class="w"><label for="p-est">Estación</label><select id="p-est"></select></div>
+    <div><label for="p-fecha">Fecha</label><input id="p-fecha" type="date"></div>
+    <div><label for="p-temp">Temperatura (°C)</label><input id="p-temp" type="number" step="0.1" value="12"></div>
+    <div><label for="p-viento">Viento (m/s)</label><input id="p-viento" type="number" step="0.1" min="0" value="0.8"></div>
+    <div><label for="p-hum">Humedad (%)</label><input id="p-hum" type="number" step="1" min="0" max="100" value="55"></div>
+    <div class="w"><label for="p-lluvia">Precipitación (mm)</label><input id="p-lluvia" type="number" step="0.1" min="0" value="0"></div>
+  </div>
+  <div class="row">
+    <button id="b-pred">Predecir</button>
+    <button id="b-prev" class="sec" title="Consulta la previsión de Open-Meteo para esa estación y fecha">Usar previsión de Open-Meteo</button>
+  </div>
+  <div id="p-res" class="res"></div>
+</section>
+
+<section>
+  <h2>2 · Estaciones más (o menos) contaminadas</h2>
+  <div class="cols">
+    <div><label for="r-tipo">Tipo</label><select id="r-tipo"><option value="">Todos</option><option>Urbana tráfico</option><option>Urbana fondo</option><option>Suburbana</option></select></div>
+    <div><label for="r-mes">Mes</label><select id="r-mes"><option value="">Todo el año</option></select></div>
+    <div><label for="r-ord">Orden</label><select id="r-ord"><option value="desc">Más NO₂</option><option value="asc">Menos NO₂</option></select></div>
+  </div>
+  <div id="ranking"></div>
+  <p class="mut">NO₂ medio diario, µg/m³, enero 2025 – octubre 2026.</p>
+</section>
+
+<section class="full">
+  <h2>3 · Mediciones guardadas (crear, consultar, editar y borrar)</h2>
+  <div class="cols">
+    <div style="flex:2"><label for="m-filtro">Filtrar por estación</label><select id="m-filtro"><option value="">Todas</option></select></div>
+    <div style="flex:3"></div>
+  </div>
+  <div class="scroll"><table>
+    <thead><tr><th>ID</th><th>Fecha</th><th>Estación</th><th>Temp.</th><th>Viento</th><th>Hum.</th><th>Lluvia</th><th>NO₂</th><th></th></tr></thead>
+    <tbody id="m-tabla"></tbody></table></div>
+  <p class="mut" id="m-info"></p>
+  <h2 id="m-titulo" style="margin-top:18px">Añadir medición</h2>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+    <div><label for="m-est">Estación</label><select id="m-est"></select></div>
+    <div><label for="m-fecha">Fecha</label><input id="m-fecha" type="date"></div>
+    <div><label for="m-temp">Temp. (°C)</label><input id="m-temp" type="number" step="0.1"></div>
+    <div><label for="m-viento">Viento (m/s)</label><input id="m-viento" type="number" step="0.1" min="0"></div>
+    <div><label for="m-hum">Humedad (%)</label><input id="m-hum" type="number" min="0" max="100"></div>
+    <div><label for="m-lluvia">Lluvia (mm)</label><input id="m-lluvia" type="number" step="0.1" min="0"></div>
+    <div><label for="m-no2">NO₂ (µg/m³)</label><input id="m-no2" type="number" step="0.1" min="0"></div>
+  </div>
+  <div class="row"><button id="m-guardar">Guardar</button><button id="m-cancelar" class="sec" style="display:none">Cancelar edición</button></div>
+  <p id="m-msg" class="mut"></p>
+</section>
+
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const MESES = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+let editando = null;
+
+async function api(url, opciones) {
+  const r = await fetch(url, opciones);
+  if (r.status === 204) return null;
+  const datos = await r.json().catch(() => ({}));
+  if (!r.ok) {
+    let msg = datos.detail;
+    if (Array.isArray(msg)) msg = msg.map(e => e.loc.slice(1).join(".") + ": " + e.msg).join("; ");
+    throw new Error(msg || "Error " + r.status);
+  }
+  return datos;
+}
+const el = (tag, texto, clase) => { const e = document.createElement(tag); if (texto !== undefined) e.textContent = texto; if (clase) e.className = clase; return e; };
+
+function resultado(d, extra) {
+  const c = $("p-res"); c.style.display = "block"; c.replaceChildren();
+  const big = el("div", "", "big");
+  big.append(String(d.no2_predicho), el("small", " µg/m³"), el("span", d.nivel, "chip " + d.nivel));
+  c.append(big,
+    el("div", `${d.estacion} (${d.tipo_estacion}) · ${d.dia_semana} ${d.fecha}`, "mut"),
+    el("div", `Entrada: ${d.entrada.temperatura} °C, viento ${d.entrada.velocidad_viento} m/s, humedad ${d.entrada.humedad_relativa} %, lluvia ${d.entrada.precipitacion} mm`, "mut"));
+  if (extra) c.append(el("div", extra, "mut"));
+  c.append(el("div", d.referencia, "mut"));
+}
+function fallo(e) {
+  const c = $("p-res"); c.style.display = "block"; c.replaceChildren(el("div", e.message, "err"));
+}
+function params() {
+  return new URLSearchParams({estacion: $("p-est").value, fecha: $("p-fecha").value,
+    temperatura: $("p-temp").value, velocidad_viento: $("p-viento").value,
+    humedad_relativa: $("p-hum").value, precipitacion: $("p-lluvia").value || 0});
+}
+
+$("b-pred").onclick = async () => {
+  try { resultado(await api("/prediccion?" + params())); } catch (e) { fallo(e); }
+};
+$("b-prev").onclick = async () => {
+  const b = $("b-prev"); b.disabled = true;
+  try {
+    const d = await api("/prediccion/prevision?" + new URLSearchParams({estacion: $("p-est").value, fecha: $("p-fecha").value}));
+    $("p-temp").value = d.entrada.temperatura; $("p-viento").value = d.entrada.velocidad_viento;
+    $("p-hum").value = d.entrada.humedad_relativa; $("p-lluvia").value = d.entrada.precipitacion;
+    resultado(d, "Meteorología de " + d.fuente_meteorologia + ". " + d.aviso);
+  } catch (e) { fallo(e); } finally { b.disabled = false; }
+};
+
+async function ranking() {
+  const p = new URLSearchParams({orden: $("r-ord").value, limite: 10});
+  if ($("r-tipo").value) p.set("tipo", $("r-tipo").value);
+  if ($("r-mes").value) p.set("mes", $("r-mes").value);
+  const datos = await api("/estadisticas/ranking?" + p);
+  const max = Math.max(...datos.map(d => d.no2_medio), 1);
+  const c = $("ranking"); c.replaceChildren();
+  datos.forEach(d => {
+    const f = el("div", "", "bar"), barra = el("i"); barra.style.width = (100 * d.no2_medio / max) + "%";
+    const w = el("div"); w.append(barra);
+    f.append(el("span", d.estacion), w, el("span", String(d.no2_medio)));
+    c.append(f);
+  });
+}
+
+async function mediciones() {
+  const p = new URLSearchParams({limite: 10});
+  if ($("m-filtro").value) p.set("estacion", $("m-filtro").value);
+  const d = await api("/mediciones?" + p);
+  const t = $("m-tabla"); t.replaceChildren();
+  d.resultados.forEach(m => {
+    const tr = el("tr");
+    [m.id, m.fecha, m.estacion, m.temperatura, m.velocidad_viento, m.humedad_relativa, m.precipitacion, m.no2_media]
+      .forEach(v => tr.append(el("td", String(v))));
+    const acc = el("td"), ed = el("button", "Editar", "sec mini"), bo = el("button", "Borrar", "sec mini");
+    ed.onclick = () => editar(m);
+    bo.onclick = async () => { if (confirm("¿Borrar la medición " + m.id + "?")) { await api("/mediciones/" + m.id, {method: "DELETE"}); mediciones(); } };
+    acc.append(ed, " ", bo); tr.append(acc); t.append(tr);
+  });
+  $("m-info").textContent = `Mostrando ${d.resultados.length} de ${d.total} mediciones (las más recientes primero).`;
+}
+function editar(m) {
+  editando = m.id; $("m-titulo").textContent = "Editar medición " + m.id;
+  $("m-est").value = m.estacion_codigo; $("m-fecha").value = m.fecha; $("m-temp").value = m.temperatura;
+  $("m-viento").value = m.velocidad_viento; $("m-hum").value = m.humedad_relativa;
+  $("m-lluvia").value = m.precipitacion; $("m-no2").value = m.no2_media;
+  $("m-cancelar").style.display = ""; $("m-guardar").textContent = "Guardar cambios";
+  $("m-titulo").scrollIntoView({behavior: "smooth"});
+}
+function cancelar() {
+  editando = null; $("m-titulo").textContent = "Añadir medición"; $("m-guardar").textContent = "Guardar";
+  $("m-cancelar").style.display = "none";
+}
+$("m-cancelar").onclick = cancelar;
+$("m-guardar").onclick = async () => {
+  const cuerpo = {estacion: $("m-est").value, fecha: $("m-fecha").value,
+    temperatura: +$("m-temp").value, velocidad_viento: +$("m-viento").value,
+    humedad_relativa: +$("m-hum").value, precipitacion: +$("m-lluvia").value, no2_media: +$("m-no2").value};
+  const url = editando ? "/mediciones/" + editando : "/mediciones", metodo = editando ? "PUT" : "POST";
+  try {
+    const r = await api(url, {method: metodo, headers: {"Content-Type": "application/json"}, body: JSON.stringify(cuerpo)});
+    $("m-msg").className = "mut"; $("m-msg").textContent = (editando ? "Actualizada" : "Creada") + " la medición " + r.id + ".";
+    cancelar(); mediciones();
+  } catch (e) { $("m-msg").className = "err"; $("m-msg").textContent = e.message; }
+};
+
+async function iniciar() {
+  const hoy = new Date(); hoy.setDate(hoy.getDate() + 1);
+  $("p-fecha").value = $("m-fecha").value = hoy.toISOString().slice(0, 10);
+  MESES.forEach((m, i) => { const o = el("option", m); o.value = i + 1; $("r-mes").append(o); });
+  const est = await api("/estaciones");
+  est.filter(e => e.tiene_datos).forEach(e => {
+    const o = el("option", `${e.nombre} · ${e.tipo_estacion}`); o.value = e.codigo;
+    $("p-est").append(o); $("m-est").append(o.cloneNode(true)); $("m-filtro").append(o.cloneNode(true));
+  });
+  $("p-est").value = 4;
+  ["r-tipo", "r-mes", "r-ord"].forEach(i => $(i).onchange = ranking);
+  $("m-filtro").onchange = mediciones;
+  ranking(); mediciones();
+}
+iniciar().catch(e => { document.body.append(el("p", "No se pudo cargar la API: " + e.message, "err")); });
+</script>
+</body>
+</html>

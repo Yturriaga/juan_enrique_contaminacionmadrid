@@ -1,0 +1,60 @@
+{
+  "mejor_modelo": "Gradient Boosting",
+  "fecha_corte_entrenamiento": "2026-06-30",
+  "filas_entrenamiento": 12434,
+  "filas_test": 2805,
+  "comparacion": {
+    "Línea base (media por estación)": {
+      "test": {
+        "MAE": 8.79,
+        "RMSE": 11.27,
+        "R2": 0.171
+      },
+      "cv_r2_media": null
+    },
+    "Ridge (regresión lineal)": {
+      "test": {
+        "MAE": 6.95,
+        "RMSE": 9.27,
+        "R2": 0.439
+      },
+      "cv_r2_media": 0.537,
+      "cv_r2_std": 0.012
+    },
+    "Random Forest": {
+      "test": {
+        "MAE": 5.62,
+        "RMSE": 7.43,
+        "R2": 0.64
+      },
+      "cv_r2_media": 0.85,
+      "cv_r2_std": 0.005
+    },
+    "Gradient Boosting": {
+      "test": {
+        "MAE": 5.32,
+        "RMSE": 7.05,
+        "R2": 0.676
+      },
+      "cv_r2_media": 0.869,
+      "cv_r2_std": 0.004
+    }
+  },
+  "importancia_variables_MAE": {
+    "velocidad_viento": 3.245,
+    "mes": 2.678,
+    "estacion": 1.773,
+    "humedad_relativa": 0.821,
+    "dia_semana": 0.694,
+    "temperatura": 0.567,
+    "tipo_estacion": 0.397,
+    "precipitacion": 0.028
+  },
+  "MAE_por_tipo_estacion_test": {
+    "Suburbana": 3.85,
+    "Urbana fondo": 5.26,
+    "Urbana tráfico": 5.89
+  },
+  "media_no2_test": 21.28,
+  "nota": "Métricas medidas en julio-octubre de 2026 con el modelo entrenado hasta junio de 2026. El modelo desplegado se reentrena con todos los datos."
+}

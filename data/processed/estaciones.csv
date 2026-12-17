@@ -1,0 +1,25 @@
+codigo;nombre;tipo_estacion;altitud;latitud;longitud;direccion
+4;Plaza de España;Urbana tráfico;637;40,4238823;-3,7122567;Plaza de España
+8;Escuelas Aguirre;Urbana tráfico;672;40,4215533;-3,6823158;Entre C/ Alcalá y C/ O’ Donell
+11;Ramón y Cajal;Urbana tráfico;709;40,4514734;-3,6773491;Avda. Ramón y Cajal  esq. C/ Príncipe de Vergara
+16;Arturo Soria;Urbana fondo;695;40,4400457;-3,6392422;C/ Arturo Soria  esq. C/  Vizconde de los Asilos
+17;Villaverde;Urbana fondo;601;40,347147;-3,7133167;C/ Juan Peñalver
+18;Farolillo;Urbana fondo;625;40,3947825;-3,7318356;C/ Farolillo - C/ Ervigio
+24;Casa de Campo;Suburbana;645;40,4193577;-3,7473445;Casa de Campo  (Terminal del Teleférico)
+27;Barajas Pueblo;Urbana fondo;619;40,4769179;-3,5800258;C/ Júpiter, 21
+35;Plaza del Carmen;Urbana fondo;660;40,4192091;-3,7031662;Plaza del Carmen esq. Tres Cruces
+36;Moratalaz;Urbana tráfico;671;40,4079517;-3,6453104;Avda. Moratalaz  esq. Camino de los Vinateros
+38;Cuatro Caminos;Urbana tráfico;699;40,4455439;-3,7071303;Avda. Pablo Iglesias esq. C/ Marqués de Lema
+39;Barrio del Pilar;Urbana tráfico;675;40,4782322;-3,7115364;Avda. Betanzos esq. C/  Monforte de Lemos
+40;Vallecas;Urbana fondo;678;40,3881478;-3,6515286;C/ Arroyo del Olivar  esq. C/  Río Grande.
+47;Méndez Álvaro;Urbana fondo;600;40,3980991;-3,6868138;C/ Juan de Mariana / Plaza Amanecer Méndez Álvaro
+48;Castellana;Urbana tráfico;678;40,4398904;-3,6903729;C/ José Gutiérrez Abascal
+49;Parque del Retiro;Urbana fondo;658;40,4144444;-3,6824999;Paseo Venezuela- Palacio de Velázquez
+50;Plaza Castilla;Urbana tráfico;730;40,4655841;-3,6887449;Plaza Castilla (Canal)
+54;Ensanche de Vallecas;Urbana fondo;628;40,3730118;-3,6121394;Avda. La Gavia / Avda. Las Suertes
+55;Urb. Embajada;Urbana fondo;614;40,4623628;-3,5805649;C/ Riaño (Barajas)
+56;Plaza Elíptica;Urbana tráfico;605;40,3850336;-3,7187679;Plaza Elíptica - Avda. Oporto
+57;Sanchinarro;Urbana fondo;700;40,4942012;-3,6605173;C/ Princesa de Éboli esq. C/ María Tudor
+58;El Pardo;Suburbana;611;40,5180701;-3,7746101;Avda. La Guardia
+59;Juan Carlos I;Suburbana;660;40,465144;-3,609031;Parque Juan Carlos I (frente oficinas mantenimiento)
+60;Tres Olivos;Urbana fondo;709;40,5005477;-3,6897308;Plaza Tres Olivos

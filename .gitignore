@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+# La base de datos SQLite se crea sola al arrancar la API a partir del dataset
+data/no2_madrid.db
+*.db
+.DS_Store
